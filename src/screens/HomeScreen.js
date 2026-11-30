@@ -1,47 +1,112 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useFocusEffect } from '@react-navigation/native';
-import { useCallback, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useEffect } from 'react';
+import { Alert, FlatList, Image, StyleSheet, Text, View } from 'react-native';
 import CustomButton from '../components/CustomButton';
-
+import { useTaskStore } from '../store/useTaskStore';
 export default function HomeScreen({ navigation }) {
-  const [tasks, setTasks] = useState([]);
+  const tasks = useTaskStore((state) => state.tasks);
+  const loadTasks = useTaskStore((state) => state.loadTasks);
+  const deleteTask = useTaskStore((state) => state.deleteTask);
 
-  const loadTasks = async () => {
-    const stored = await AsyncStorage.getItem('tasks');
-    if (stored) setTasks(JSON.parse(stored));
+  useEffect(() => {
+    loadTasks();
+  }, [loadTasks]);
+
+  const handleDelete = (id) => {
+    Alert.alert('Eliminar tarea', '¿Seguro que deseas eliminar esta tarea?', [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Eliminar', style: 'destructive', onPress: () => deleteTask(id) },
+    ]);
   };
 
-  useFocusEffect(
-    useCallback(() => { loadTasks(); }, [])
+  const handleLogout = async () => {
+    await AsyncStorage.removeItem('userToken');
+    navigation.replace('Login');
+  };
+
+  const renderTask = ({ item }) => (
+    <View style={styles.taskCard}>
+      <Text style={styles.taskTitle}>{item.title}</Text>
+      {item.scheduledTime ? (
+  <Text style={styles.metaText}>⏰ Hora: {item.scheduledTime} hs</Text>
+) : null}
+
+      {item.imageUri && (
+        <View style={styles.photoBox}>
+          <Image source={{ uri: item.imageUri }} style={styles.taskImage} />
+          {item.photoMessage ? (
+            <Text style={styles.photoMessage}>💬 {item.photoMessage}</Text>
+          ) : null}
+        </View>
+      )}
+
+      {item.location ? (
+        <Text style={styles.metaText}>📍 Ubicación: {item.location}</Text>
+      ) : null}
+
+      {item.contact ? (
+        <Text style={styles.metaText}>👤 Responsable: {item.contact}</Text>
+      ) : null}
+
+      {item.calendarEventId ? (
+        <Text style={styles.calendarText}>📅 Agendado en el calendario</Text>
+      ) : null}
+
+      <View style={styles.deleteBtn}>
+        <CustomButton title="Eliminar" onPress={() => handleDelete(item.id)} />
+      </View>
+    </View>
   );
-
-  const deleteTask = async (id) => {
-    const updated = tasks.filter(t => t.id !== id);
-    setTasks(updated);
-    await AsyncStorage.setItem('tasks', JSON.stringify(updated));
-  };
 
   return (
     <View style={styles.container}>
-      <CustomButton title="+ Nueva Tarea" onPress={() => navigation.navigate('Alta')} />
+      <View style={styles.header}>
+        <Text style={styles.title}>Mis Tareas</Text>
+        <CustomButton title="Cerrar Sesión" onPress={handleLogout} />
+      </View>
+
+      <CustomButton
+        title="+ Nueva Tarea"
+        onPress={() => navigation.navigate('CreateTask')}
+      />
+
       <FlatList
         data={tasks}
-        keyExtractor={item => item.id.toString()}
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            <Text style={styles.taskText}>{item.title}</Text>
-            <CustomButton title="Eliminar" onPress={() => deleteTask(item.id)} color="#dc3545" />
-          </View>
-        )}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={renderTask}
+        contentContainerStyle={styles.list}
+        ListEmptyComponent={
+          <Text style={styles.emptyText}>No hay tareas pendientes.</Text>
+        }
       />
-      <CustomButton title="Cerrar Sesión" onPress={() => navigation.replace('Login')} color="#6c757d" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: '#fff' },
-  card: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 15, borderWidth: 1, borderColor: '#eee', borderRadius: 8, marginVertical: 8 },
-  taskText: { fontSize: 16, flex: 1 }
+  container: { flex: 1, padding: 20, backgroundColor: '#f5f5f5' },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  title: { fontSize: 24, fontWeight: 'bold' },
+  list: { paddingTop: 15, paddingBottom: 30 },
+  taskCard: {
+    backgroundColor: '#fff',
+    padding: 15,
+    borderRadius: 8,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#ddd',
+  },
+  taskTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 8 },
+  photoBox: { marginBottom: 10 },
+  taskImage: { width: '100%', height: 160, borderRadius: 6 },
+  photoMessage: { marginTop: 6, fontStyle: 'italic', color: '#444', fontSize: 14 },
+  metaText: { fontSize: 14, color: '#333', marginBottom: 4 },
+  calendarText: { fontSize: 13, color: '#2e7d32', fontWeight: '600', marginTop: 2 },
+  deleteBtn: { marginTop: 10 },
+  emptyText: { textAlign: 'center', marginTop: 30, color: '#888', fontSize: 16 },
 });
