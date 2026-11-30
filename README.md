@@ -37,3 +37,37 @@ YouTube: https://www.youtube.com/shorts/GQwgEH9SppE
 <img width="621" height="257" alt="image" src="https://github.com/user-attachments/assets/a7b154af-6a7f-4782-bc6d-64087e8365da" />
 
 
+
+
+
+
+## 🚀 Actualización - Funcionalidades Agregadas (Parcial 2)
+
+En esta etapa se amplió la aplicación de gestión de tareas incorporando manejo de estado global, persistencia local avanzada e integración completa con las APIs nativas del dispositivo mediante **Expo SDK**:
+
+### ✨ Nuevas Funcionalidades
+* **Gestión de Estado Global y Persistencia (`Zustand` + `AsyncStorage`):** Implementación de `useTaskStore` para centralizar la carga, creación, actualización y eliminación de tareas de forma reactiva y persistente.
+* **Selector de Hora Exacta (`@react-native-picker/picker`):** Interfaz modal con doble rueda giratoria (horas `00–23` y minutos `00–59`) para programar el horario exacto de cada tarea.
+* **Integración con Calendario Nativo (`expo-calendar`):** Agendamiento automático de eventos en el calendario del dispositivo con título, notas, ubicación y horario asignado.
+* **Notificaciones Locales Programadas (`expo-notifications`):** Disparo de alertas y recordatorios locales sincronizados con la fecha y hora exacta configurada en cada tarea.
+* **Cámara y Galería (`expo-image-picker`):** Posibilidad de capturar fotografías en el momento o seleccionar imágenes de la galería del dispositivo y adjuntarles notas descriptivas.
+* **Geolocalización (`expo-location`):** Obtención de coordenadas GPS y geocodificación inversa para asociar la dirección actual a la tarea.
+* **Asignación de Contactos (`expo-contacts`):** Acceso a la agenda del teléfono mediante un selector modal para asignar un responsable a cada tarea.
+
+### 🛠️ Tecnologías y Librerías Utilizadas
+* **React Native** & **Expo**
+* **React Navigation** (`@react-navigation/native`, `@react-navigation/native-stack`)
+* **Zustand** & **AsyncStorage**
+* **Expo APIs:** `expo-notifications`, `expo-image-picker`, `expo-location`, `expo-contacts`, `expo-calendar`
+* **UI Components:** `@react-native-picker/picker`
+
+### ▶️ Ejecución del Proyecto
+1. Instalar dependencias:
+   ```bash
+   npm install
+
+
+
+
+
+
