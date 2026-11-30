@@ -61,6 +61,9 @@ En esta etapa se amplió la aplicación de gestión de tareas incorporando manej
 * **Expo APIs:** `expo-notifications`, `expo-image-picker`, `expo-location`, `expo-contacts`, `expo-calendar`
 * **UI Components:** `@react-native-picker/picker`
 
+
+Enlace demo youtube: https://youtube.com/shorts/HwjMewTRAYk
+
 ### ▶️ Ejecución del Proyecto
 1. Instalar dependencias:
    ```bash
