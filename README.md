@@ -66,7 +66,8 @@ Enlace demo youtube: https://youtube.com/shorts/HwjMewTRAYk
    ```bash
    npm install
 
-
+TEST
+<img width="619" height="256" alt="image" src="https://github.com/user-attachments/assets/e0a03dea-5dd1-45a1-90ad-459a481fa6f9" />
 
 
 
