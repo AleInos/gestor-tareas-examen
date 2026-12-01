@@ -38,14 +38,11 @@ YouTube: https://www.youtube.com/shorts/GQwgEH9SppE
 
 
 
-
-
-
-## 🚀 Actualización - Funcionalidades Agregadas (Parcial 2)
+##  Actualización - Funcionalidades Agregadas (Parcial 2)
 
 En esta etapa se amplió la aplicación de gestión de tareas incorporando manejo de estado global, persistencia local avanzada e integración completa con las APIs nativas del dispositivo mediante **Expo SDK**:
 
-### ✨ Nuevas Funcionalidades
+###  Nuevas Funcionalidades
 * **Gestión de Estado Global y Persistencia (`Zustand` + `AsyncStorage`):** Implementación de `useTaskStore` para centralizar la carga, creación, actualización y eliminación de tareas de forma reactiva y persistente.
 * **Selector de Hora Exacta (`@react-native-picker/picker`):** Interfaz modal con doble rueda giratoria (horas `00–23` y minutos `00–59`) para programar el horario exacto de cada tarea.
 * **Integración con Calendario Nativo (`expo-calendar`):** Agendamiento automático de eventos en el calendario del dispositivo con título, notas, ubicación y horario asignado.
@@ -54,7 +51,7 @@ En esta etapa se amplió la aplicación de gestión de tareas incorporando manej
 * **Geolocalización (`expo-location`):** Obtención de coordenadas GPS y geocodificación inversa para asociar la dirección actual a la tarea.
 * **Asignación de Contactos (`expo-contacts`):** Acceso a la agenda del teléfono mediante un selector modal para asignar un responsable a cada tarea.
 
-### 🛠️ Tecnologías y Librerías Utilizadas
+### Tecnologías y Librerías Utilizadas
 * **React Native** & **Expo**
 * **React Navigation** (`@react-navigation/native`, `@react-navigation/native-stack`)
 * **Zustand** & **AsyncStorage**
@@ -64,7 +61,7 @@ En esta etapa se amplió la aplicación de gestión de tareas incorporando manej
 
 Enlace demo youtube: https://youtube.com/shorts/HwjMewTRAYk
 
-### ▶️ Ejecución del Proyecto
+### Ejecución del Proyecto
 1. Instalar dependencias:
    ```bash
    npm install
